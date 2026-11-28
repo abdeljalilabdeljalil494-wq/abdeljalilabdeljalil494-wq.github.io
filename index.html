@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth" data-theme="violet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdeljalil Abdeljalil | Backend, AI & Embedded Systems Architect</title>
+    <meta name="description" content="Portfolio de Abdeljalil Abdeljalil — Étudiant en Ingénierie des Systèmes Informatiques (LISI 1, FSS Sfax). Développement Python (FastAPI), OpenAI API, Docker et systèmes embarqués Arduino/ESP32.">
+    <meta name="author" content="Abdeljalil Abdeljalil">
+    <meta property="og:title" content="Abdeljalil Abdeljalil | Backend, AI & Embedded Systems">
+    <meta property="og:description" content="Architectures Backend, intégration OpenAI API, Sandbox Docker et systèmes IoT Arduino/ESP32.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://abdeljalilabdeljalil494-wq.github.io/">
+    <link rel="canonical" href="https://abdeljalilabdeljalil494-wq.github.io/">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root[data-theme="violet"] {
+            --bg-primary: #070514;
+            --bg-secondary: #110B2E;
+            --accent-1: #A855F7;
+            --accent-2: #3B82F6;
+            --accent-glow: rgba(168, 85, 247, 0.45);
+            --grid-line: rgba(168, 85, 247, 0.14);
+            --card-bg: rgba(17, 11, 46, 0.55);
+            --card-border: rgba(192, 132, 252, 0.25);
+            --hero-grad: linear-gradient(135deg, rgba(126, 34, 206, 0.55) 0%, rgba(29, 78, 216, 0.35) 50%, rgba(7, 5, 20, 0.85) 100%);
+        }
+        :root[data-theme="cyber"] {
+            --bg-primary: #05080B;
+            --bg-secondary: #0A1118;
+            --accent-1: #00F0FF;
+            --accent-2: #0077B6;
+            --accent-glow: rgba(0, 240, 255, 0.4);
+            --grid-line: rgba(0, 240, 255, 0.12);
+            --card-bg: rgba(10, 17, 24, 0.72);
+            --card-border: rgba(0, 240, 255, 0.25);
+            --hero-grad: linear-gradient(135deg, rgba(0, 240, 255, 0.18) 0%, rgba(0, 119, 182, 0.25) 50%, rgba(5, 8, 11, 0.9) 100%);
+        }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-primary);
+            color: #F8FAFC;
+            transition: background-color 0.5s ease;
+            overflow-x: hidden;
+        }
+        .font-mono-tech { font-family: 'JetBrains Mono', monospace; }
+        .glass-stage {
+            background: var(--hero-grad);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--card-border);
+            box-shadow: 0 30px 90px -20px var(--accent-glow), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            transition: all 0.5s ease;
+        }
+        .hud-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hud-card:hover {
+            border-color: var(--accent-1);
+            box-shadow: 0 0 30px -5px var(--accent-glow);
+            transform: translateY(-4px);
+        }
+        .bracket-label {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.25rem 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--accent-1);
+        }
+        .bracket-label::before, .bracket-label::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-color: var(--accent-1);
+            border-style: solid;
+            transition: all 0.3s ease;
+        }
+        .bracket-label::before { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+        .bracket-label::after { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+        .hud-card:hover .bracket-label::before, .hud-card:hover .bracket-label::after { width: 10px; height: 10px; }
+        .theme-accent-text { color: var(--accent-1); transition: color 0.4s ease; }
+        .theme-accent-bg { background-color: var(--accent-1); color: #05080B; transition: background-color 0.4s ease; }
+        .theme-border { border-color: var(--card-border); }
+        .chart-container { position: relative; width: 100%; max-width: 480px; margin: 0 auto; height: 290px; max-height: 340px; }
+        @keyframes pulse-node {
+            0%, 100% { box-shadow: 0 0 15px var(--accent-glow); }
+            50% { box-shadow: 0 0 32px var(--accent-1); }
+        }
+        .cpu-core-pulse { animation: pulse-node 3s infinite ease-in-out; }
+        @keyframes radar-sweep { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .radar-beam { animation: radar-sweep 3.5s linear infinite; }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-500 selection:text-white">
+    <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <header class="sticky top-0 z-50 backdrop-blur-md border-b theme-border bg-black/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg border theme-border flex items-center justify-center font-mono-tech font-extrabold text-sm theme-accent-text bg-white/5">AA</div>
+                <div>
+                    <div class="text-xs font-extrabold tracking-widest uppercase text-white">ABDELJALIL ABDELJALIL</div>
+                    <div class="text-[10px] font-mono-tech text-slate-400 tracking-wider">BACKEND • AI • EMBEDDED</div>
+                </div>
+            </a>
+            <nav class="hidden lg:flex items-center gap-7 font-mono-tech text-[11px] tracking-widest uppercase text-slate-300">
+                <a href="#circuit-hub" class="hover:text-white transition">[ SYSTEM HUB ]</a>
+                <a href="#works" class="hover:text-white transition">[ WORKS ]</a>
+                <a href="#skills" class="hover:text-white transition">[ SKILLS & CERTS ]</a>
+                <a href="#contact" class="hover:text-white transition">[ CONTACT ]</a>
+            </nav>
+            <div class="flex items-center gap-2.5">
+                <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded border theme-border bg-black/40 font-mono-tech text-[10px] text-slate-400">
+                    <span>FPS</span>
+                    <span id="fpsCounter" class="font-bold theme-accent-text">60</span>
+                </div>
+                <button onclick="switchTheme()" id="themeBtn" class="px-3 py-1.5 rounded border theme-border bg-white/5 hover:bg-white/10 font-mono-tech text-[11px] font-bold theme-accent-text transition cursor-pointer flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full theme-accent-bg"></span>
+                    <span id="themeLabel">VIOLET GLASS</span>
+                </button>
+                <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded border theme-border bg-white/5 hover:bg-white/10 font-mono-tech text-[11px] font-bold text-slate-200 transition cursor-pointer">FR / EN</button>
+            </div>
+        </div>
+    </header>
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-24 space-y-24">
+        <section class="relative">
+            <div class="glass-stage rounded-3xl p-6 sm:p-12 lg:p-16 relative overflow-hidden">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-10 font-mono-tech text-xs">
+                    <div class="flex items-center gap-3">
+                        <span class="px-2.5 py-1 rounded bg-white/10 text-white font-bold">LISI 1 // FSS SFAX</span>
+                        <span class="text-slate-300 hidden sm:inline">SFAX, TUNISIA (34.74° N, 10.76° E)</span>
+                    </div>
+                    <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span data-i18n="status_open">OPEN TO WORK // FREELANCE</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="bracket-label" data-i18n="hero_kicker">SYSTEM ARCHITECT & DEVELOPER</div>
+                        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.05]">
+                            HELLO<span class="theme-accent-text">!</span><br>
+                            <span class="text-2xl sm:text-4xl lg:text-5xl font-semibold text-slate-200 block mt-2" data-i18n="hero_sub">Je suis Abdeljalil. Je conçois des APIs IA, des Sandbox Docker & des Systèmes IoT.</span>
+                        </h1>
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl" data-i18n="hero_bio">
+                            Étudiant en Ingénierie des Systèmes Informatiques (LISI 1 — Faculté des Sciences de Sfax). Je transforme des architectures complexes en solutions rapides : <strong>Python (FastAPI)</strong>, intégration <strong>OpenAI API</strong>, conteneurisation <strong>Docker</strong> et systèmes embarqués <strong>Arduino / ESP32</strong>.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4 pt-2">
+                            <a href="#works" class="px-6 py-3.5 rounded-xl theme-accent-bg font-mono-tech font-extrabold text-xs tracking-wider uppercase hover:opacity-90 transition shadow-lg" data-i18n="cta_works">[ EXPLORER MES PROJETS ➔ ]</a>
+                            <a href="https://github.com/abdeljalilabdeljalil494-wq" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 font-mono-tech text-xs font-bold text-white transition">GITHUB // @abdeljalil</a>
+                            <a href="https://linkedin.com/in/ben-abdeljalil-abdeljalil-0236ba35a" target="_blank" rel="noopener noreferrer" class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 font-mono-tech text-xs font-bold text-white transition">LINKEDIN ↗</a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl bg-black/65 border theme-border p-5 font-mono-tech text-xs shadow-2xl">
+                            <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <span class="text-[10px] text-slate-400">abdeljalil@fss-node:~</span>
+                            </div>
+                            <div id="terminalScreen" class="h-44 overflow-y-auto space-y-2 text-slate-300 text-[11px] leading-relaxed mb-3 pr-1">
+                                <div class="theme-accent-text">> System initialized. Core modules loaded.</div>
+                                <div>> Click any command node below to inspect live telemetry:</div>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 pt-2 border-t border-white/10">
+                                <button onclick="runCommand('root404')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white transition cursor-pointer">./inspect root404</button>
+                                <button onclick="runCommand('glpi')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white transition cursor-pointer">./inspect glpi-api</button>
+                                <button onclick="runCommand('radar')" class="px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white transition cursor-pointer">./inspect arduino-2d</button>
+                                <button onclick="runCommand('hire')" class="px-2.5 py-1 rounded theme-accent-bg text-[10px] font-extrabold transition cursor-pointer">./hire-me</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-12 pt-6 border-t border-white/15 flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11px] text-slate-300">
+                    <div>STARTING FROM 2026 — LISI 1 & GDGOC FSS MEMBER</div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full theme-accent-bg"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-white/40"></span>
+                    </div>
+                    <div>[ SCROLL TO ENTER CIRCUIT GRID ]</div>
+                </div>
+            </div>
+        </section>
+        <section id="circuit-hub" class="scroll-mt-24">
+            <div class="text-center mb-10">
+                <div class="bracket-label mb-2">INTERACTIVE ARCHITECTURE MAP</div>
+                <h2 class="text-2xl sm:text-4xl font-bold text-white" data-i18n="hub_title">Central Processing & Service Nodes</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2 max-w-xl mx-auto" data-i18n="hub_desc">Architecture inspirée des circuits intégrés : chaque nœud représente une compétence prête à être déployée pour vos projets freelance.</p>
+            </div>
+            <div class="relative py-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div class="space-y-6">
+                        <a href="#works" class="block hud-card rounded-2xl p-6 group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bracket-label">NODE 01 // WORKS</span>
+                                <span class="font-mono-tech text-xs text-slate-400 group-hover:text-white">03 REPOS ↗</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1" data-i18n="node1_title">Projets en Production</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="node1_desc">ROOT 404 (IA & Docker), FSS GLPI Assistant (Automatisation REST) & Radar Ultrason 2D.</p>
+                        </a>
+                        <a href="#skills" class="block hud-card rounded-2xl p-6 group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bracket-label">NODE 02 // STACK</span>
+                                <span class="font-mono-tech text-xs text-slate-400 group-hover:text-white">FULL-STACK ↗</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1" data-i18n="node2_title">IA, APIs & DevOps</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="node2_desc">FastAPI, Node.js, Laravel, PostgreSQL, Docker & Certifié Google Cloud Generative AI.</p>
+                        </a>
+                    </div>
+                    <div class="flex flex-col items-center justify-center py-6">
+                        <div class="relative w-44 h-44 rounded-3xl hud-card cpu-core-pulse flex flex-col items-center justify-center text-center p-4 border-2" style="border-color: var(--accent-1);">
+                            <div class="w-12 h-12 rounded-xl theme-accent-bg flex items-center justify-center font-mono-tech font-black text-base mb-2 shadow-lg">CPU</div>
+                            <div class="font-mono-tech text-xs font-extrabold text-white tracking-wider">ABDELJALIL.CORE</div>
+                            <div class="font-mono-tech text-[10px] theme-accent-text mt-1">FR • EN • AR</div>
+                            <div class="mt-2 px-2 py-0.5 rounded bg-white/10 font-mono-tech text-[9px] text-slate-300">SFAX / REMOTE</div>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <a href="#services-sec" class="block hud-card rounded-2xl p-6 group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bracket-label">NODE 03 // SERVICES</span>
+                                <span class="font-mono-tech text-xs text-slate-400 group-hover:text-white">FREELANCE ↗</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1" data-i18n="node3_title">Solutions sur Mesure</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="node3_desc">Chatbots OpenAI personnalisés, scripts d'automatisation Python et prototypes IoT Arduino/ESP32.</p>
+                        </a>
+                        <a href="#contact" class="block hud-card rounded-2xl p-6 group">
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="bracket-label">NODE 04 // UPLINK</span>
+                                <span class="font-mono-tech text-xs text-emerald-400">ONLINE ↗</span>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-1" data-i18n="node4_title">Transmission Directe</h3>
+                            <p class="text-xs text-slate-400 leading-relaxed" data-i18n="node4_desc">Disponible les week-ends et soirées pour missions rapides. Réponse sous 2h.</p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="works" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <div class="bracket-label mb-2">[ WORKS // GITHUB REPOSITORIES ]</div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-white" data-i18n="works_title">Projets d'Ingénierie Réalisés</h2>
+                </div>
+                <div class="flex flex-wrap gap-2 font-mono-tech text-[11px]">
+                    <button onclick="filterWorks('all')" class="work-filter px-3.5 py-2 rounded-lg theme-accent-bg font-extrabold cursor-pointer" data-cat="all">ALL [03]</button>
+                    <button onclick="filterWorks('ai')" class="work-filter px-3.5 py-2 rounded-lg bg-white/5 border theme-border text-slate-300 hover:text-white cursor-pointer" data-cat="ai">AI & DOCKER</button>
+                    <button onclick="filterWorks('api')" class="work-filter px-3.5 py-2 rounded-lg bg-white/5 border theme-border text-slate-300 hover:text-white cursor-pointer" data-cat="api">REST API</button>
+                    <button onclick="filterWorks('iot')" class="work-filter px-3.5 py-2 rounded-lg bg-white/5 border theme-border text-slate-300 hover:text-white cursor-pointer" data-cat="iot">EMBEDDED</button>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+                <article class="work-card hud-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="ai">
+                    <div>
+                        <div class="h-44 p-5 flex flex-col justify-between relative border-b theme-border" style="background: linear-gradient(135deg, rgba(168,85,247,0.25), rgba(59,130,246,0.15));">
+                            <div class="flex items-center justify-between font-mono-tech text-[10px]">
+                                <span class="px-2 py-0.5 rounded bg-black/50 theme-accent-text font-bold">CYBER & AI TUTOR</span>
+                                <span class="text-slate-300">2026</span>
+                            </div>
+                            <div class="my-auto bg-black/60 border border-white/10 rounded-lg p-3 font-mono-tech text-[10px] space-y-1">
+                                <div class="flex justify-between text-emerald-400"><span>● docker-sandbox-py</span><span>ISOLATED</span></div>
+                                <div class="flex justify-between text-sky-300"><span>● openai-tutor-api</span><span>200 OK</span></div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">ROOT 404 — Interactive Learning</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4" data-i18n="p1_desc">Plateforme d'apprentissage dédiée à la cybersécurité et à l'algorithmique intégrant un tuteur IA interactif et un environnement d'exécution de code isolé sous Docker.</p>
+                            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[10px]">
+                                <span class="px-2 py-1 rounded bg-white/10 text-white">FastAPI</span>
+                                <span class="px-2 py-1 rounded bg-white/10 text-white">Node.js</span>
+                                <span class="px-2 py-1 rounded bg-white/10 theme-accent-text font-bold">Docker</span>
+                                <span class="px-2 py-1 rounded bg-white/10 text-white">PostgreSQL</span>
+                                <span class="px-2 py-1 rounded bg-white/10 text-amber-300">OpenAI API</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 border-t theme-border bg-black/30 flex items-center justify-between font-mono-tech text-xs">
+                        <a href="https://github.com/abdeljalilabdeljalil494-wq" target="_blank" rel="noopener noreferrer" class="theme-accent-text font-bold hover:underline">SOURCE CODE ↗</a>
+                        <span class="text-[10px] text-slate-400">SANDBOX ENGINE</span>
+                    </div>
+                </article>
+                <article class="work-card hud-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="api">
+                    <div>
+                        <div class="h-44 p-5 flex flex-col justify-between relative border-b theme-border" style="background: linear-gradient(135deg, rgba(0,240,255,0.2), rgba(0,119,182,0.2));">
+                            <div class="flex items-center justify-between font-mono-tech text-[10px]">
+                                <span class="px-2 py-0.5 rounded bg-black/50 theme-accent-text font-bold">FSS SFAX INSTITUTIONAL</span>
+                                <span class="text-slate-300">2026</span>
+                            </div>
+                            <div class="my-auto bg-black/60 border border-white/10 rounded-lg p-3 font-mono-tech text-[10px] space-y-1">
+                                <div class="text-slate-300">POST /api/glpi/tickets/auto</div>
+                                <div class="text-emerald-400">➔ Synced 142 IT Assets [SQLite]</div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">FSS GLPI Assistant</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4" data-i18n="p2_desc">Application d'automatisation développée pour la Faculté des Sciences de Sfax. Connectée à GLPI via API REST pour optimiser le suivi du parc informatique et le traitement des tickets.</p>
+                            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[10px]">
+                                <span class="px-2 py-1 rounded bg-white/10 text-white">Python</span>
+                                <span class="px-2 py-1 rounded bg-white/10 theme-accent-text font-bold">REST API</span>
+                                <span class="px-2 py-1 rounded bg-white/10 text-white">GLPI</span>
+                                <span class="px-2 py-1 rounded bg-white/10 text-white">SQLite</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 border-t theme-border bg-black/30 flex items-center justify-between font-mono-tech text-xs">
+                        <a href="https://github.com/abdeljalilabdeljalil494-wq" target="_blank" rel="noopener noreferrer" class="theme-accent-text font-bold hover:underline">SOURCE CODE ↗</a>
+                        <span class="text-[10px] text-slate-400">IT AUTOMATION</span>
+                    </div>
+                </article>
+                <article class="work-card hud-card rounded-2xl overflow-hidden flex flex-col justify-between" data-category="iot">
+                    <div>
+                        <div class="h-44 p-5 flex flex-col justify-between relative border-b theme-border" style="background: linear-gradient(135deg, rgba(16,185,129,0.2), rgba(15,23,42,0.5));">
+                            <div class="flex items-center justify-between font-mono-tech text-[10px]">
+                                <span class="px-2 py-0.5 rounded bg-black/50 text-emerald-300 font-bold">EMBEDDED & UART</span>
+                                <span class="text-slate-300">2026</span>
+                            </div>
+                            <div class="my-auto flex items-center justify-center">
+                                <div class="w-20 h-20 rounded-full border border-emerald-400/50 relative flex items-center justify-center overflow-hidden bg-black/60">
+                                    <div class="w-10 h-10 rounded-full border border-emerald-400/30"></div>
+                                    <div class="radar-beam absolute inset-0 origin-center" style="background: conic-gradient(from 0deg, rgba(16,185,129,0.55) 0deg, transparent 75deg);"></div>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 z-10"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold text-white mb-2">Radar Ultrason 2D Temps Réel</h3>
+                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4" data-i18n="p3_desc">Acquisition de distance temps réel via capteur ultrasonique HC-SR04 et Arduino. Traitement du flux série UART en Python et rendu graphique interactif avec alertes de proximité.</p>
+                            <div class="flex flex-wrap gap-1.5 font-mono-tech text-[10px]">
+                                <span class="px-2 py-1 rounded bg-white/10 text-emerald-300 font-bold">Arduino C/C++</span>
+                                <span class="px-2 py-1 rounded bg-white/10 text-white">Python</span>
+                                <span class="px-2 py-1 rounded bg-white/10 text-white">PySerial</span>
+                                <span class="px-2 py-1 rounded bg-white/10 text-white">Pygame</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 py-4 border-t theme-border bg-black/30 flex items-center justify-between font-mono-tech text-xs">
+                        <a href="https://github.com/abdeljalilabdeljalil494-wq" target="_blank" rel="noopener noreferrer" class="theme-accent-text font-bold hover:underline">SOURCE CODE ↗</a>
+                        <span class="text-[10px] text-slate-400">HARDWARE / IOT</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <section id="services-sec" class="scroll-mt-24">
+            <div class="mb-8">
+                <div class="bracket-label mb-2">[ FREELANCE MODULES ]</div>
+                <h2 class="text-2xl sm:text-4xl font-bold text-white" data-i18n="srv_heading">Services Prêts à Déployer</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="hud-card rounded-2xl p-6">
+                    <div class="font-mono-tech text-xs theme-accent-text font-bold mb-2">01 // AI INTEGRATION</div>
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="s1_t">Chatbots IA & FastAPI</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Intégration d'assistants OpenAI connectés à vos données, Prompt Engineering avancé et déploiement sécurisé sous Docker.</p>
+                </div>
+                <div class="hud-card rounded-2xl p-6">
+                    <div class="font-mono-tech text-xs theme-accent-text font-bold mb-2">02 // BACKEND & APIS</div>
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="s2_t">APIs REST & Automatisation</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Développement de backends Python / Node.js / Laravel, automatisation de flux IT (GLPI) et gestion PostgreSQL / MySQL.</p>
+                </div>
+                <div class="hud-card rounded-2xl p-6">
+                    <div class="font-mono-tech text-xs theme-accent-text font-bold mb-2">03 // EMBEDDED & IOT</div>
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="s3_t">Prototypage Arduino & ESP32</h3>
+                    <p class="text-xs text-slate-300 leading-relaxed">Programmation C/C++ de capteurs et actionneurs, communication série UART et tableaux de bord temps réel en Python.</p>
+                </div>
+            </div>
+        </section>
+        <section id="skills" class="scroll-mt-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <div class="lg:col-span-5 hud-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="bracket-label mb-2">[ CAPABILITY RADAR ]</div>
+                        <h3 class="text-xl font-bold text-white mb-1">Technical Matrix</h3>
+                        <p class="text-xs text-slate-400 mb-4">Équilibre entre développement Backend, IA, DevOps et systèmes embarqués.</p>
+                    </div>
+                    <div class="chart-container"><canvas id="skillsRadarChart"></canvas></div>
+                </div>
+                <div class="lg:col-span-7 hud-card rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="bracket-label mb-2">[ VERIFIED CREDENTIALS ]</div>
+                        <h3 class="text-xl font-bold text-white mb-4">Certifications & Community</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                            <div class="p-4 rounded-xl bg-white/5 border theme-border">
+                                <div class="font-mono-tech text-[10px] theme-accent-text">GOOGLE CLOUD • NOV 2026</div>
+                                <div class="text-sm font-bold text-white mt-1">Introduction to Generative AI</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-white/5 border theme-border">
+                                <div class="font-mono-tech text-[10px] theme-accent-text">DEEPLEARNING.AI • NOV 2026</div>
+                                <div class="text-sm font-bold text-white mt-1">ChatGPT Prompt Engineering for Developers</div>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white/5 border theme-border mb-6">
+                            <div class="font-mono-tech text-[10px] text-emerald-400">COMMUNITY LEADERSHIP</div>
+                            <div class="text-sm font-bold text-white mt-1">Membre Actif — GDGOC FSS (Google Developer Groups On Campus)</div>
+                            <p class="text-xs text-slate-400 mt-1">Workshops techniques, hackathons et collaboration sur des projets logiciels à la Faculté des Sciences de Sfax.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 font-mono-tech text-[11px]">
+                            <span class="px-2.5 py-1 rounded bg-white/10 text-white">Python / FastAPI</span>
+                            <span class="px-2.5 py-1 rounded bg-white/10 text-white">Node.js / Express</span>
+                            <span class="px-2.5 py-1 rounded bg-white/10 text-white">PHP / Laravel</span>
+                            <span class="px-2.5 py-1 rounded bg-white/10 theme-accent-text font-bold">Docker</span>
+                            <span class="px-2.5 py-1 rounded bg-white/10 text-white">PostgreSQL / MySQL</span>
+                            <span class="px-2.5 py-1 rounded bg-white/10 text-white">Linux (Ubuntu)</span>
+                            <span class="px-2.5 py-1 rounded bg-white/10 text-emerald-300">Arduino / ESP32</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="contact" class="scroll-mt-24">
+            <div class="glass-stage rounded-3xl p-8 sm:p-12 text-center relative overflow-hidden">
+                <div class="bracket-label mb-3">[ INITIATE CONNECTION ]</div>
+                <h2 class="text-3xl sm:text-5xl font-bold text-white mb-4" data-i18n="contact_h">Construisons Quelque Chose d'Intelligent.</h2>
+                <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto mb-8" data-i18n="contact_p">Disponible pour des missions freelance (APIs, intégration IA, scripts d'automatisation, prototypes IoT). Cliquez pour copier mes coordonnées instantanément.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto mb-8 font-mono-tech">
+                    <button onclick="copyValue('abdeljalilabdeljalil494@gmail.com', this)" class="p-4 rounded-xl bg-black/50 hover:bg-black/70 border theme-border text-left transition cursor-pointer">
+                        <div class="text-[10px] text-slate-400 flex justify-between"><span>EMAIL UPLINK</span><span class="theme-accent-text">COPY</span></div>
+                        <div class="text-xs font-bold text-white mt-1 truncate">abdeljalilabdeljalil494@gmail.com</div>
+                    </button>
+                    <button onclick="copyValue('+216 29 021 793', this)" class="p-4 rounded-xl bg-black/50 hover:bg-black/70 border theme-border text-left transition cursor-pointer">
+                        <div class="text-[10px] text-slate-400 flex justify-between"><span>DIRECT / WHATSAPP</span><span class="theme-accent-text">COPY</span></div>
+                        <div class="text-xs font-bold text-white mt-1">+216 29 021 793</div>
+                    </button>
+                </div>
+                <div class="flex flex-wrap justify-center gap-4 font-mono-tech text-xs">
+                    <a href="mailto:abdeljalilabdeljalil494@gmail.com?subject=Freelance%20Project%20-%20Abdeljalil" class="px-7 py-3.5 rounded-xl theme-accent-bg font-extrabold uppercase tracking-wider hover:opacity-90 transition">SEND TRANSMISSION ✉️</a>
+                    <a href="https://github.com/abdeljalilabdeljalil494-wq" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 font-bold text-white transition">GITHUB ↗</a>
+                    <a href="https://linkedin.com/in/ben-abdeljalil-abdeljalil-0236ba35a" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 font-bold text-white transition">LINKEDIN ↗</a>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="relative z-10 border-t theme-border py-6 px-4 sm:px-6 lg:px-8 font-mono-tech text-[11px] text-slate-400 bg-black/40">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div>© 2026 ABDELJALIL ABDELJALIL // SFAX, TUNISIA</div>
+            <div class="theme-accent-text">ISOMETRIC GLASS & CIRCUIT ENGINE</div>
+        </div>
+    </footer>
+    <script>
+        const canvas = document.getElementById('bgCanvas');
+        const ctx = canvas.getContext('2d');
+        let width, height;
+        let mouse = { x: -1000, y: -1000 };
+        let currentTheme = 'violet';
+        function resizeCanvas() { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+        window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
+        const orbs = [
+            { x: 0.78, y: 0.25, r: 165, phase: 0 },
+            { x: 0.22, y: 0.42, r: 95, phase: 1.5 },
+            { x: 0.85, y: 0.68, r: 70, phase: 3.1 },
+            { x: 0.14, y: 0.78, r: 120, phase: 4.5 },
+            { x: 0.52, y: 0.15, r: 42, phase: 2.2 }
+        ];
+        function drawIsometricGrid(time) {
+            const spacing = 64;
+            ctx.save();
+            ctx.strokeStyle = currentTheme === 'violet' ? 'rgba(168, 85, 247, 0.11)' : 'rgba(0, 240, 255, 0.11)';
+            ctx.lineWidth = 1;
+            const offset = (time * 0.015) % spacing;
+            for (let x = -height; x < width + height; x += spacing) {
+                ctx.beginPath(); ctx.moveTo(x + offset, 0); ctx.lineTo(x + offset - height * 0.6, height); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(x - offset, 0); ctx.lineTo(x - offset + height * 0.6, height); ctx.stroke();
+            }
+            const pulseX = ((time * 0.12) % (width + 400)) - 200;
+            const grad = ctx.createLinearGradient(pulseX - 100, 0, pulseX + 100, 0);
+            grad.addColorStop(0, 'transparent');
+            grad.addColorStop(0.5, currentTheme === 'violet' ? 'rgba(192, 132, 252, 0.28)' : 'rgba(0, 240, 255, 0.3)');
+            grad.addColorStop(1, 'transparent');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, width, height);
+            ctx.restore();
+        }
+        function drawLiquidOrbs(time) {
+            orbs.forEach((orb) => {
+                const floatX = Math.sin(time * 0.001 + orb.phase) * 24;
+                const floatY = Math.cos(time * 0.0012 + orb.phase) * 24;
+                let cx = orb.x * width + floatX;
+                let cy = orb.y * height + floatY;
+                const dx = cx - mouse.x;
+                const dy = cy - mouse.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 280) {
+                    const force = (280 - dist) / 280;
+                    cx += (dx / dist) * force * 25;
+                    cy += (dy / dist) * force * 25;
+                }
+                ctx.save();
+                const grad = ctx.createRadialGradient(cx - orb.r * 0.35, cy - orb.r * 0.35, orb.r * 0.08, cx, cy, orb.r);
+                if (currentTheme === 'violet') {
+                    grad.addColorStop(0, 'rgba(244, 114, 182, 0.85)');
+                    grad.addColorStop(0.35, 'rgba(147, 51, 234, 0.55)');
+                    grad.addColorStop(0.75, 'rgba(37, 99, 235, 0.35)');
+                    grad.addColorStop(1, 'rgba(15, 10, 40, 0.05)');
+                } else {
+                    grad.addColorStop(0, 'rgba(224, 242, 254, 0.75)');
+                    grad.addColorStop(0.35, 'rgba(0, 240, 255, 0.42)');
+                    grad.addColorStop(0.75, 'rgba(0, 119, 182, 0.25)');
+                    grad.addColorStop(1, 'rgba(5, 8, 11, 0.05)');
+                }
+                ctx.beginPath(); ctx.arc(cx, cy, orb.r, 0, Math.PI * 2); ctx.fillStyle = grad; ctx.fill();
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = currentTheme === 'violet' ? 'rgba(232, 121, 249, 0.38)' : 'rgba(0, 240, 255, 0.35)';
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.ellipse(cx - orb.r * 0.32, cy - orb.r * 0.32, orb.r * 0.24, orb.r * 0.11, -Math.PI / 4, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+                ctx.fill();
+                ctx.restore();
+            });
+        }
+        let lastFrameTime = performance.now();
+        let frameCount = 0;
+        const fpsEl = document.getElementById('fpsCounter');
+        function animate(now) {
+            frameCount++;
+            if (now - lastFrameTime >= 500) {
+                fpsEl.textContent = Math.round((frameCount * 1000) / (now - lastFrameTime));
+                frameCount = 0;
+                lastFrameTime = now;
+            }
+            ctx.clearRect(0, 0, width, height);
+            drawIsometricGrid(now);
+            drawLiquidOrbs(now);
+            requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+        let radarChart;
+        function switchTheme() {
+            currentTheme = currentTheme === 'violet' ? 'cyber' : 'violet';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            document.getElementById('themeLabel').textContent = currentTheme === 'violet' ? 'VIOLET GLASS' : 'CYBER CIRCUIT';
+            if (radarChart) {
+                const mainColor = currentTheme === 'violet' ? '#A855F7' : '#00F0FF';
+                const fillColor = currentTheme === 'violet' ? 'rgba(168, 85, 247, 0.28)' : 'rgba(0, 240, 255, 0.25)';
+                radarChart.data.datasets[0].borderColor = mainColor;
+                radarChart.data.datasets[0].backgroundColor = fillColor;
+                radarChart.data.datasets[0].pointBackgroundColor = mainColor;
+                radarChart.update();
+            }
+        }
+        function wrapLabel(label, maxChars = 16) {
+            if (label.length <= maxChars) return label;
+            const words = label.split(' ');
+            const lines = [];
+            let line = '';
+            words.forEach(w => {
+                if ((line + (line ? ' ' : '') + w).length <= maxChars) { line += (line ? ' ' : '') + w; }
+                else { if (line) lines.push(line); line = w; }
+            });
+            if (line) lines.push(line);
+            return lines;
+        }
+        const rawRadarLabels = ['Python & FastAPI', 'AI & OpenAI API', 'Docker & Linux', 'REST APIs & SQL', 'Arduino & Embedded', 'Node.js & Laravel'];
+        const radarCtx = document.getElementById('skillsRadarChart').getContext('2d');
+        radarChart = new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: rawRadarLabels.map(l => wrapLabel(l, 16)),
+                datasets: [{
+                    label: 'Mastery Level',
+                    data: [92, 88, 84, 90, 82, 80],
+                    borderColor: '#A855F7',
+                    backgroundColor: 'rgba(168, 85, 247, 0.28)',
+                    pointBackgroundColor: '#A855F7',
+                    pointBorderColor: '#FFFFFF',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    r: {
+                        min: 0, max: 100, ticks: { display: false },
+                        grid: { color: 'rgba(255, 255, 255, 0.12)' },
+                        angleLines: { color: 'rgba(255, 255, 255, 0.12)' },
+                        pointLabels: { color: '#E2E8F0', font: { family: "'JetBrains Mono', monospace", size: 10, weight: 'bold' } }
+                    }
+                }
+            }
+        });
+        const termScreen = document.getElementById('terminalScreen');
+        const cmdLogs = {
+            root404: ['[EXEC] Inspecting ROOT 404 architecture...', 'Stack: FastAPI + Node.js + Docker + PostgreSQL + OpenAI API', 'Security: Isolated container code execution sandbox active.', 'Status: Ready for live demo or custom AI tutor deployment.'],
+            glpi: ['[EXEC] Inspecting FSS GLPI Assistant...', 'Client: Faculty of Sciences of Sfax (FSS)', 'Integration: Python REST API <-> GLPI Ticket & Asset DB', 'Impact: Automated IT support workflows & inventory sync.'],
+            radar: ['[EXEC] Reading UART Serial stream (9600 baud)...', 'Hardware: Arduino (C/C++) + HC-SR04 Ultrasonic + Servo', 'Renderer: Python PySerial + Pygame 2D Radar HUD', 'Status: Real-time proximity threshold alerts operational.'],
+            hire: ['[UPLINK] Freelance availability confirmed!', 'Email: abdeljalilabdeljalil494@gmail.com', 'Phone: +216 29 021 793 (Sfax / Remote)', 'Languages: French (Fluent), English (Tech), Arabic (Native).']
+        };
+        function runCommand(cmd) {
+            const lines = cmdLogs[cmd] || [];
+            termScreen.innerHTML = '';
+            lines.forEach((line, idx) => {
+                setTimeout(() => {
+                    const div = document.createElement('div');
+                    div.textContent = '> ' + line;
+                    if (idx === 0) div.className = 'theme-accent-text font-bold';
+                    termScreen.appendChild(div);
+                    termScreen.scrollTop = termScreen.scrollHeight;
+                }, idx * 140);
+            });
+        }
+        function filterWorks(cat) {
+            document.querySelectorAll('.work-filter').forEach(btn => {
+                btn.className = btn.getAttribute('data-cat') === cat
+                    ? 'work-filter px-3.5 py-2 rounded-lg theme-accent-bg font-extrabold cursor-pointer'
+                    : 'work-filter px-3.5 py-2 rounded-lg bg-white/5 border theme-border text-slate-300 hover:text-white cursor-pointer';
+            });
+            document.querySelectorAll('.work-card').forEach(card => {
+                card.style.display = (cat === 'all' || card.getAttribute('data-category') === cat) ? 'flex' : 'none';
+            });
+        }
+        function copyValue(val, btn) {
+            navigator.clipboard.writeText(val).then(() => {
+                const tag = btn.querySelector('span:last-child');
+                const old = tag.textContent;
+                tag.textContent = 'COPIED ✓';
+                setTimeout(() => { tag.textContent = old; }, 2000);
+            });
+        }
+        const i18nData = {
+            fr: {
+                status_open: "OPEN TO WORK // FREELANCE",
+                hero_kicker: "SYSTEM ARCHITECT & DEVELOPER",
+                hero_sub: "Je suis Abdeljalil. Je conçois des APIs IA, des Sandbox Docker & des Systèmes IoT.",
+                hero_bio: "Étudiant en Ingénierie des Systèmes Informatiques (LISI 1 — Faculté des Sciences de Sfax). Je transforme des architectures complexes en solutions rapides : <strong>Python (FastAPI)</strong>, intégration <strong>OpenAI API</strong>, conteneurisation <strong>Docker</strong> et systèmes embarqués <strong>Arduino / ESP32</strong>.",
+                cta_works: "[ EXPLORER MES PROJETS ➔ ]",
+                hub_title: "Central Processing & Service Nodes",
+                hub_desc: "Architecture inspirée des circuits intégrés : chaque nœud représente une compétence prête à être déployée pour vos projets freelance.",
+                node1_title: "Projets en Production",
+                node1_desc: "ROOT 404 (IA & Docker), FSS GLPI Assistant (Automatisation REST) & Radar Ultrason 2D.",
+                node2_title: "IA, APIs & DevOps",
+                node2_desc: "FastAPI, Node.js, Laravel, PostgreSQL, Docker & Certifié Google Cloud Generative AI.",
+                node3_title: "Solutions sur Mesure",
+                node3_desc: "Chatbots OpenAI personnalisés, scripts d'automatisation Python et prototypes IoT Arduino/ESP32.",
+                node4_title: "Transmission Directe",
+                node4_desc: "Disponible les week-ends et soirées pour missions rapides. Réponse sous 2h.",
+                works_title: "Projets d'Ingénierie Réalisés",
+                p1_desc: "Plateforme d'apprentissage dédiée à la cybersécurité et à l'algorithmique intégrant un tuteur IA interactif et un environnement d'exécution de code isolé sous Docker.",
+                p2_desc: "Application d'automatisation développée pour la Faculté des Sciences de Sfax. Connectée à GLPI via API REST pour optimiser le suivi du parc informatique et le traitement des tickets.",
+                p3_desc: "Acquisition de distance temps réel via capteur ultrasonique HC-SR04 et Arduino. Traitement du flux série UART en Python et rendu graphique interactif avec alertes de proximité.",
+                srv_heading: "Services Prêts à Déployer",
+                s1_t: "Chatbots IA & FastAPI",
+                s2_t: "APIs REST & Automatisation",
+                s3_t: "Prototypage Arduino & ESP32",
+                contact_h: "Construisons Quelque Chose d'Intelligent.",
+                contact_p: "Disponible pour des missions freelance (APIs, intégration IA, scripts d'automatisation, prototypes IoT). Cliquez pour copier mes coordonnées instantanément."
+            },
+            en: {
+                status_open: "OPEN TO WORK // FREELANCE",
+                hero_kicker: "SYSTEM ARCHITECT & DEVELOPER",
+                hero_sub: "I'm Abdeljalil. I engineer AI APIs, Docker Sandboxes & IoT Systems.",
+                hero_bio: "Computer Systems Engineering student (LISI 1 — Faculty of Sciences of Sfax). I turn complex architectures into fast production systems: <strong>Python (FastAPI)</strong>, <strong>OpenAI API</strong> integration, <strong>Docker</strong> containers, and <strong>Arduino / ESP32</strong> embedded hardware.",
+                cta_works: "[ EXPLORE WORKS ➔ ]",
+                hub_title: "Central Processing & Service Nodes",
+                hub_desc: "Inspired by integrated circuit topology: each node represents an engineering capability ready for your freelance project.",
+                node1_title: "Production Projects",
+                node1_desc: "ROOT 404 (AI & Docker), FSS GLPI Assistant (REST Automation) & 2D Ultrasonic Radar.",
+                node2_title: "AI, APIs & DevOps",
+                node2_desc: "FastAPI, Node.js, Laravel, PostgreSQL, Docker & Google Cloud Generative AI Certified.",
+                node3_title: "Custom Solutions",
+                node3_desc: "Custom OpenAI chatbots, Python workflow automation scripts, and Arduino/ESP32 IoT prototypes.",
+                node4_title: "Direct Transmission",
+                node4_desc: "Available on weekends and evenings for rapid delivery. Response under 2 hours.",
+                works_title: "Featured Engineering Projects",
+                p1_desc: "Cybersecurity and algorithms learning platform featuring an interactive AI tutor and an isolated, secure Docker code execution sandbox.",
+                p2_desc: "IT automation web app built for the Faculty of Sciences of Sfax. Connected to GLPI via REST API to streamline hardware asset tracking and support tickets.",
+                p3_desc: "Real-time distance acquisition using an HC-SR04 ultrasonic sensor and Arduino. Serial UART stream processing in Python with interactive radar rendering.",
+                srv_heading: "Ready-to-Deploy Services",
+                s1_t: "AI Chatbots & FastAPI",
+                s2_t: "REST APIs & Automation",
+                s3_t: "Arduino & ESP32 Prototyping",
+                contact_h: "Let's Build Something Intelligent.",
+                contact_p: "Available for targeted freelance gigs (APIs, AI integration, automation scripts, IoT prototypes). Click below to copy my contact info instantly."
+            }
+        };
+        let lang = 'fr';
+        function toggleLanguage() {
+            lang = lang === 'fr' ? 'en' : 'fr';
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (i18nData[lang][k]) el.innerHTML = i18nData[lang][k];
+            });
+        }
+    </script>
+</body>
+</html>
